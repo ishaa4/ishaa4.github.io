@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NBA fan sentiment · Isha Katyayani</title>
+<meta name="description" content="Case study: an NLP pipeline and dashboard mapping NBA fan sentiment against the score.">
+<meta property="og:title" content="NBA fan sentiment · Isha Katyayani">
+<meta property="og:description" content="Case study: an NLP pipeline and dashboard mapping NBA fan sentiment against the score.">
+<link rel="icon" href="assets/mandala-maroon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF8F1}
+a{color:#7A1F2B}a:hover{color:#561520}
+</style>
+<style>@media (max-width: 600px){h1{font-size:58px !important;line-height:1 !important}h2{font-size:38px !important}}</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #2A1A17; background: #FFF8F1">
+
+<div style="background: #141A30; color: #F4EFE8">
+<div style="max-width: 1040px; margin: 0 auto; padding: 24px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a href="index.html" style="font-size: 15px; font-weight: 500; text-decoration: none; color: #F4EFE8">← Isha Katyayani</a>
+<a href="https://github.com/ishaa4/NBA-Sentiment-Analysis-Pipeline" style="font-size: 15px; font-weight: 500; text-decoration: none; color: #F9A15A">View on GitHub ↗</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 800px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #F9A15A">Case study · NLP &amp; data storytelling</div>
+<h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 76px; line-height: 1">What does a 29-point comeback <span style="font-style: italic; color: #F9A15A">feel</span> like?</h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #C9C6D6">After the Knicks' Game 4 turnaround on June 10, 2026, I wanted to know whether you could map a fanbase's emotions against the score, minute by minute. So I built a pipeline to try.</p>
+</div>
+<svg width="100%" height="90" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C120 28 190 46 300 62 S470 86 560 76 S720 30 820 16 S930 8 1000 6" fill="none" stroke="#F58426" stroke-width="3"></path><line x1="0" y1="45" x2="1000" y2="45" stroke="#3A4266" stroke-dasharray="4 6"></line></svg>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
+<div style="background: rgba(255,255,255,.06); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #F9A15A">Type</div><div style="font-size: 15px; line-height: 1.45">Solo side project</div></div>
+<div style="background: rgba(255,255,255,.06); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #F9A15A">Stack</div><div style="font-size: 15px; line-height: 1.45">Python, pandas, vaderSentiment, Tableau</div></div>
+<div style="background: rgba(255,255,255,.06); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #F9A15A">Data</div><div style="font-size: 15px; line-height: 1.45">500 simulated fan comments</div></div>
+<div style="background: rgba(255,255,255,.06); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #F9A15A">Status</div><div style="font-size: 15px; line-height: 1.45">Pipeline validated, real data next</div></div>
+</div>
+</div>
+</div>
+
+<div style="max-width: 1040px; margin: 0 auto; padding: 80px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.05">How the pipeline works</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #EEDCCB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Instrument Serif', serif; font-size: 28px; color: #7A1F2B">01 · Simulate</div><div style="font-size: 15px; line-height: 1.6; color: #5C4640">Generated 500 comments following the game's arc (early hope, the 29-point hole, the fourth-quarter rally) to test the pipeline without waiting on API rate limits.</div></div>
+<div style="background: #FFFFFF; border: 1px solid #EEDCCB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Instrument Serif', serif; font-size: 28px; color: #7A1F2B">02 · Score</div><div style="font-size: 15px; line-height: 1.6; color: #5C4640">Ran each comment through VADER, which handles slang and social media syntax, scoring it from −1.0 (despair) to +1.0 (hype).</div></div>
+<div style="background: #FFFFFF; border: 1px solid #EEDCCB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><div style="font-family: 'Instrument Serif', serif; font-size: 28px; color: #7A1F2B">03 · Show</div><div style="font-size: 15px; line-height: 1.6; color: #5C4640">Built a dark Tableau dashboard with calculated fields that aggregate mood by game phase and plot it against the score margin.</div></div>
+</div>
+</div>
+
+<div style="background: #141A30; border-radius: 24px; min-height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px; box-sizing: border-box; text-align: center">
+<div style="font-size: 18px; font-weight: 600; color: #F4EFE8">[Your Tableau dashboard screenshot goes here]</div>
+<div style="font-size: 14px; color: #A9A6BA; max-width: 440px; line-height: 1.5">The image in the GitHub README isn't loading, so send me the dashboard image and I'll drop it in.</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 40px; line-height: 1.05">Design decisions</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-top: 2px solid #2A1A17"><div style="font-weight: 600; font-size: 18px">The "deficit mountain"</div><div style="font-size: 15px; line-height: 1.6; color: #5C4640">I reversed the score axis so the deficit rises like a mountain. As it peaks, you watch the sentiment line drop into a valley. One glance tells the story.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-top: 2px solid #2A1A17"><div style="font-weight: 600; font-size: 18px">Quarter-by-quarter pivot</div><div style="font-size: 15px; line-height: 1.6; color: #5C4640">A bar chart isolates average mood per quarter, so you can see when the crowd crossed from negative to positive.</div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 22px 0; border-top: 2px solid #2A1A17"><div style="font-weight: 600; font-size: 18px">Voice share</div><div style="font-size: 15px; line-height: 1.6; color: #5C4640">A share-of-voice view compares the volume of hope and despair across the whole night, not just the average.</div></div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 400px; min-width: 0; background: #FFF1DE; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8A4B00">Honest limits</div>
+<div style="font-size: 16px; line-height: 1.65; color: #3F2D28">The comments are simulated, so the curve reflects the game's story as I modeled it, not what real fans said. What this proves is that the pipeline and dashboard work end to end. The findings come next.</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #EEDCCB; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #7A1F2B">What's next</div>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.65; color: #3F2D28">
+<li>Run it on real game-thread comments and compare against my simulated arc</li>
+<li>Test where VADER misreads sports slang and sarcasm</li>
+<li>Explore who'd use a live crowd-mood signal: team social media, broadcasters or sponsors</li>
+</ul>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="mental-load-mandala.html" style="font-size: 15px; font-weight: 600; text-decoration: none">← Mental Load Mandala</a>
+<a href="index.html" style="font-size: 15px; font-weight: 600; text-decoration: none">Back to all work →</a>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
